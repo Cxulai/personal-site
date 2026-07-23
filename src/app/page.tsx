@@ -3,6 +3,8 @@ import Banner from '@/components/Banner';
 import Card from '@/components/Card';
 import HomeSection from '@/components/HomeSection';
 
+export const revalidate = 3600;
+
 export default function HomePage() {
   const about = getAbout();
   const latestPosts = getLatestPosts(3);

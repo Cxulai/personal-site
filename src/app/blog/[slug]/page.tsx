@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { getPostBySlug, getAllPosts, markdownToHtml } from '@/lib/markdown';
 import Link from 'next/link';
 
+export const revalidate = 3600;
+
 interface Props {
   params: Promise<{ slug: string }>;
 }

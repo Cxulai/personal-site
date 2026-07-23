@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { getProjects } from '@/lib/markdown';
 import Card from '@/components/Card';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: '项目',
   description: '我参与和开发的项目展示。',

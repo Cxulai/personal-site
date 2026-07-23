@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { getAllPhotos } from '@/lib/markdown';
 import PhotoGrid from '@/components/PhotoGrid';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: '照片墙',
   description: '用照片记录生活的瞬间。',

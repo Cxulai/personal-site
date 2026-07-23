@@ -3,6 +3,8 @@ import { getAllPosts, getAllTags } from '@/lib/markdown';
 import Card from '@/components/Card';
 import BlogFilter from './BlogFilter';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: '博客',
   description: '技术文章、生活记录、项目总结。',

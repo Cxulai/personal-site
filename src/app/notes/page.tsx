@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getAllNotes } from '@/lib/markdown';
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: '说说',
   description: '碎碎念、日常动态、短文字记录。',
