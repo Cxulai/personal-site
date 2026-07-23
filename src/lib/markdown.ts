@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import yaml from 'js-yaml';
 import { remark } from 'remark';
 import remarkHtml from 'remark-html';
 import remarkGfm from 'remark-gfm';
@@ -27,7 +28,14 @@ export async function markdownToHtml(markdown: string): Promise<string> {
 
 function readFrontmatter<T>(filePath: string): { data: T; content: string } {
   const raw = fs.readFileSync(filePath, 'utf-8');
-  const { data, content } = matter(raw);
+  const { data, content } = matter(raw, {
+    engines: {
+      yaml: {
+        parse: (str: string) => yaml.load(str, { schema: yaml.JSON_SCHEMA }) as object,
+        stringify: (obj: object) => yaml.dump(obj, { schema: yaml.JSON_SCHEMA }),
+      },
+    },
+  });
   return { data: data as T, content };
 }
 
